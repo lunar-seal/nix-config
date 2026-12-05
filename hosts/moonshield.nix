@@ -38,6 +38,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
 
+  # Live systemd job tree on tty12 during boot and shutdown.
+  services.bootvine.enable = true;
+
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/5f6d8a0b-5541-460b-a832-8360763f28bb";
     fsType = "ext4";
@@ -58,6 +61,13 @@
       size = 32768;
     }
   ];
+
+  # Compressed swap in RAM ahead of /swapfile (zram gets the higher priority), e.g. for AOSP's soong analysis.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 200;
+    algorithm = "zstd";
+  };
 
   hardware.enableRedistributableFirmware = true;
 }

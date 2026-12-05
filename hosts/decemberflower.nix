@@ -27,6 +27,10 @@
     pkiBundle = "/etc/secureboot";
   };
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # Live systemd job tree on tty12 during boot and shutdown.
+  services.bootvine.enable = true;
+
   boot.extraModulePackages = with config.boot.kernelPackages; [ zenpower ];
 
   services.logind.settings.Login.HandleLidSwitch = "suspend";
